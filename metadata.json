@@ -1,0 +1,6 @@
+{
+  "name": "Spotify Web App",
+  "description": "An elegant music player inspired by Spotify. Browse 20 distinct playlists and stream high-quality royalty-free songs with full player controls.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
