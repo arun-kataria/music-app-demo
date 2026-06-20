@@ -126,18 +126,18 @@ export const Player: React.FC = () => {
   // Skip rendering a functional block when nothing is queued.
   if (!currentSong) {
     return (
-      <div className="h-20 bg-black border-t border-white/10 text-gray-500 flex items-center justify-center text-xs tracking-widest uppercase font-mono px-4" id="spotify-player-empty">
+      <div className="player-float h-[4.25rem] md:h-20 text-gray-500 flex items-center justify-center text-[10px] md:text-xs tracking-widest uppercase font-mono px-4" id="spotify-player-empty">
         <DiscPulsar isRunning={false} />
-        <span className="ml-3 select-none">No Track Selected. Select any song or press Play on playlists.</span>
+        <span className="ml-3 select-none truncate">No Track Selected. Select any song or press Play on playlists.</span>
       </div>
     );
   }
 
   return (
-    <div className="h-24 md:h-20 bg-black border-t border-white/10 text-white flex flex-col md:flex-row items-center justify-between px-6 py-2 md:py-0 select-none z-50 relative" id="spotify-player-active">
+    <div className="player-float min-h-[4.75rem] md:h-20 text-white flex flex-col md:flex-row items-center justify-between px-3 md:px-6 py-2.5 md:py-0 select-none z-50 relative" id="spotify-player-active">
       
-      {/* Mobile progress absolute microtrack (on top edge) */}
-      <div className="absolute top-0 left-0 right-0 h-[3px] bg-neutral-800 md:hidden overflow-visible" id="mobile-timeline-scrub-box">
+      {/* Mobile progress bar */}
+      <div className="absolute top-0 left-0 right-0 h-[3px] bg-neutral-800 md:hidden overflow-visible rounded-t-2xl" id="mobile-timeline-scrub-box">
         <input
           type="range"
           min="0"
@@ -153,13 +153,68 @@ export const Player: React.FC = () => {
           id="player-timeline-slider-mobile"
         />
         <div 
-          className="absolute top-0 left-0 h-full bg-[#1DB954]" 
+          className="absolute top-0 left-0 h-full bg-[#1DB954] rounded-tl-2xl" 
           style={{ width: `${displayedProgress}%` }}
         ></div>
       </div>
 
-      {/* TRACK DETAILS & MINIATURE COVER ART */}
-      <div className="flex items-center justify-between md:justify-start w-full md:w-1/3 min-w-0" id="player-track-info-panel">
+      {/* MOBILE: track info + transport controls in one row */}
+      <div className="flex md:hidden w-full items-center gap-2 pt-0.5" id="player-mobile-row">
+        <div className="flex items-center min-w-0 flex-1">
+          <div className={`w-10 h-10 bg-gradient-to-tr ${currentPlaylist?.coverGradient || "from-neutral-850 to-neutral-900"} flex items-center justify-center shrink-0 border border-white/10 relative rounded-sm`}>
+            {isPlaying ? (
+              <span className="absolute inset-0 bg-black/10 flex items-center justify-center">
+                <span className="flex items-end gap-[2px] h-3">
+                  <span className="w-[2px] bg-[#1DB954] animate-bar-jump-1 h-2"></span>
+                  <span className="w-[2px] bg-[#1DB954] animate-bar-jump-2 h-3"></span>
+                  <span className="w-[2px] bg-[#1DB954] block h-1.5"></span>
+                </span>
+              </span>
+            ) : null}
+            <ListMusic className="w-4 h-4 text-neutral-400" />
+          </div>
+          <div className="ml-2.5 min-w-0 flex-1">
+            <p className="text-xs font-bold truncate text-white" title={currentSong.title}>
+              {currentSong.title}
+            </p>
+            <p className="text-[10px] text-gray-400 truncate" title={currentSong.artist}>
+              {currentSong.artist}
+            </p>
+          </div>
+        </div>
+
+        <div className="flex items-center gap-0.5 shrink-0" id="player-mobile-controls">
+          <button
+            onClick={prevSong}
+            className="p-2 text-gray-300 active:text-white transition active:scale-95"
+            title="Previous"
+            id="btn-prev-mobile"
+          >
+            <SkipBack className="w-5 h-5 fill-current" />
+          </button>
+
+          <button
+            onClick={togglePlay}
+            className="p-2 bg-[#1DB954] hover:bg-[#1ed760] text-black rounded-full shadow transition active:scale-90"
+            title={isPlaying ? "Pause" : "Play"}
+            id="btn-play-pause-mobile"
+          >
+            {isPlaying ? <Pause className="w-4 h-4 fill-current" /> : <Play className="w-4 h-4 fill-current ml-[1px]" />}
+          </button>
+
+          <button
+            onClick={nextSong}
+            className="p-2 text-gray-300 active:text-white transition active:scale-95"
+            title="Next"
+            id="btn-next-mobile"
+          >
+            <SkipForward className="w-5 h-5 fill-current" />
+          </button>
+        </div>
+      </div>
+
+      {/* DESKTOP: track details */}
+      <div className="hidden md:flex items-center justify-between w-1/3 min-w-0" id="player-track-info-panel">
         <div className="flex items-center min-w-0">
           <div className={`w-12 h-12 bg-gradient-to-tr ${currentPlaylist?.coverGradient || "from-neutral-850 to-neutral-900"} flex items-center justify-center shrink-0 border border-white/10 relative`}>
             {isPlaying ? (
@@ -196,9 +251,8 @@ export const Player: React.FC = () => {
         </div>
       </div>
 
-      {/* TIMELINE TRANSPORT BAR & MID SECTION CONTROLS */}
-      <div className="flex flex-col items-center w-full md:w-1/3 mt-2 md:mt-0" id="player-media-controls-deck">
-        {/* Core Buttons panel */}
+      {/* DESKTOP: transport controls & timeline */}
+      <div className="hidden md:flex flex-col items-center w-1/3" id="player-media-controls-deck">
         <div className="flex items-center gap-5">
           <button
             onClick={() => setShuffle(!shuffle)}

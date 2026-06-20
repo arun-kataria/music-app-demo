@@ -1,8 +1,50 @@
+# Dependencies
 node_modules/
-build/
+
+# Build outputs
 dist/
+build/
 coverage/
-.DS_Store
-*.log
+releases/
+*.apk
+*.aab
+*.ipa
+*.xcarchive
+
+# Environment & secrets
 .env*
 !.env.example
+android/local.properties
+android/app/release.keystore
+*.keystore
+*.jks
+
+# Android
+android/.gradle/
+android/app/build/
+android/build/
+android/capacitor-cordova-android-plugins/build/
+local.properties
+
+# iOS
+ios/App/build/
+ios/Pods/
+ios/DerivedData/
+*.xcuserstate
+*.xcworkspace/xcuserdata/
+
+# Logs & OS
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
+
+# IDE
+.idea/
+.vscode/
+*.iml
+*.swp
+*.swo
+
+# Vite cache
+.vite/

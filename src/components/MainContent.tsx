@@ -76,7 +76,7 @@ export const MainContent: React.FC = () => {
   // 1. MOBILE DEV HUB TAB
   if (activeTab === "guide") {
     return (
-      <div className="flex-1 bg-[#030303] overflow-y-auto pb-24" id="main-view-guide">
+      <div className="flex-1 bg-[#030303] overflow-y-auto pb-above-player" id="main-view-guide">
         <div className="border-b border-white/10 bg-black py-6 px-4 md:px-8">
           <span className="font-mono text-xs text-[#1DB954] uppercase tracking-widest font-bold">DEVICE MANIFEST</span>
           <h1 className="text-2xl md:text-3xl font-bold tracking-tight text-white mt-1">Mobile Dev Hub</h1>
@@ -91,7 +91,7 @@ export const MainContent: React.FC = () => {
   // 2. PLAYLIST DETAILS SUB-VIEW (OVERLAY)
   if (selectedPlaylistId && activePlaylist) {
     return (
-      <div className="flex-1 bg-[#030303] overflow-y-auto pb-24 text-white" id={`main-view-playlist-detail-${selectedPlaylistId}`}>
+      <div className="flex-1 bg-[#030303] overflow-y-auto pb-above-player text-white" id={`main-view-playlist-detail-${selectedPlaylistId}`}>
         
         {/* Detail Hero Section */}
         <div className={`p-6 md:p-10 bg-gradient-to-b ${activePlaylist.coverGradient} flex flex-col md:flex-row items-end gap-6 relative min-h-[300px] border-b border-white/5`}>
@@ -218,7 +218,7 @@ export const MainContent: React.FC = () => {
   // 3. HOME VIEW (MAIN GRID DASHBOARD)
   if (activeTab === "home") {
     return (
-      <div className="flex-1 bg-[#030303] overflow-y-auto pb-24 text-white p-6 md:p-10" id="main-view-home-grid">
+      <div className="flex-1 bg-[#030303] overflow-y-auto pb-above-player text-white p-6 md:p-10" id="main-view-home-grid">
         
         {/* Dynamic Welcoming Header Banner */}
         <div className="flex flex-col md:flex-row items-center justify-between gap-6 mb-10 border-b border-white/10 pb-6">
@@ -372,7 +372,7 @@ export const MainContent: React.FC = () => {
   // 4. SEARCH VIEW TAB
   if (activeTab === "search") {
     return (
-      <div className="flex-1 bg-[#030303] overflow-y-auto pb-24 text-white p-6 md:p-10" id="main-view-search">
+      <div className="flex-1 bg-[#030303] overflow-y-auto pb-above-player text-white p-6 md:p-10" id="main-view-search">
         <div className="max-w-3xl mb-10">
           <h1 className="text-3xl font-bold tracking-tight mb-2">Search Catalog</h1>
           <p className="text-gray-400 text-xs md:text-sm mb-6 uppercase tracking-wider font-mono">Stream and monitor real-time local channels instant catalog.</p>
@@ -476,7 +476,7 @@ export const MainContent: React.FC = () => {
   // 5. LIBRARY VIEW TAB
   if (activeTab === "library") {
     return (
-      <div className="flex-1 bg-[#030303] overflow-y-auto pb-24 text-white p-6 md:p-10" id="main-view-library">
+      <div className="flex-1 bg-[#030303] overflow-y-auto pb-above-player text-white p-6 md:p-10" id="main-view-library">
         <h1 className="text-3xl font-bold tracking-tight mb-2">Your Library</h1>
         <p className="text-gray-400 text-xs md:text-sm mb-8 uppercase tracking-wider font-mono">Bespoke audio rotations & installer settings dashboard.</p>
 

@@ -11,12 +11,12 @@ export default function App() {
   return (
     <PlaybackProvider>
       <div 
-        className="h-screen bg-black text-white flex flex-col font-sans overflow-hidden antialiased selection:bg-emerald-500/30 selection:text-emerald-400"
+        className="h-[100dvh] bg-black text-white flex flex-col font-sans overflow-hidden antialiased selection:bg-emerald-500/30 selection:text-emerald-400"
         id="spotify-app-root"
       >
         
         {/* MOBILE TOP NAVIGATION BRAND BAR */}
-        <header className="md:hidden flex items-center justify-between px-4 py-3 bg-neutral-950 border-b border-neutral-900 shrink-0 z-30">
+        <header className="md:hidden flex items-center justify-between px-4 py-3 pt-safe bg-neutral-950 border-b border-neutral-900 shrink-0 z-30">
           <div className="flex items-center gap-2">
             <div className="w-7 h-7 bg-emerald-500 rounded-full flex items-center justify-center">
               <Music className="text-black w-4 h-4 stroke-[2.5]" />
@@ -46,7 +46,7 @@ export default function App() {
           {/* TRANSITION COLLAPSED SIDEBAR (MOBILE DRAWER overlay) */}
           {isMobileMenuOpen && (
             <div className="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 md:hidden flex" id="mobile-drawer-overlay">
-              <div className="w-72 max-w-[80vw] h-full bg-black shadow-2xl relative animate-slide-right">
+              <div className="w-72 max-w-[80vw] h-full bg-black shadow-2xl relative animate-slide-right pt-safe">
                 <Sidebar onMobileClose={() => setIsMobileMenuOpen(false)} />
               </div>
               <div 
@@ -63,8 +63,8 @@ export default function App() {
           </main>
         </div>
 
-        {/* MEDIA PLAYER (BOTTOM ANCHORBAR) */}
-        <footer className="shrink-0 z-40">
+        {/* MEDIA PLAYER — floating card on mobile, docked on desktop */}
+        <footer className="shrink-0 z-40 px-3 pb-safe md:px-0 md:pb-0">
           <Player />
         </footer>
 
